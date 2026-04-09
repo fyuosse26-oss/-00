@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية رؤية المستقبل | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --card-dark: #1e1e1e;
+            --sidebar-dark: #181818;
+            --primary-gold: #c5a059;
+            --text-gray: #b3b3b3;
+            --accent-green: #2ecc71;
+            --accent-blue: #3498db;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-dark);
+            height: 100vh;
+            position: fixed;
+            right: 0;
+            padding: 20px;
+            border-left: 1px solid #333;
+            z-index: 1000;
+        }
+
+        .logo-area { text-align: center; margin-bottom: 30px; }
+        /* استخدام رابط اللوجو الأصلي */
+        .logo-area img { width: 120px; border-radius: 10px; }
+
+        .nav-menu { list-style: none; padding: 0; }
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(197, 160, 89, 0.1);
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+        .nav-item i { font-size: 18px; width: 20px; text-align: center; }
+
+        /* منطقة المحتوى الرئيسية */
+        .main-container {
+            margin-right: 280px;
+            padding: 30px;
+            width: calc(100% - 280px);
+        }
+
+        /* شريط علوي */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-area { display: flex; align-items: center; gap: 15px; position: relative; }
+        .user-avatar-container { position: relative; width: 45px; height: 45px; cursor: pointer; }
+        .user-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-gold); }
+        .upload-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; }
+        .user-avatar-container:hover .upload-overlay { opacity: 1; }
+        .upload-overlay i { color: white; font-size: 18px; }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-dark);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #333;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* Progress Bars */
+        .stat-row { margin-bottom: 10px; }
+        .stat-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+        .progress-bg { background: #333; height: 6px; border-radius: 5px; overflow: hidden; }
+        .progress-fill { background: var(--primary-gold); height: 100%; border-radius: 5px; }
+
+        /* Medal style */
+        .medal-box { text-align: center; padding: 10px; }
+        .medal-box img { width: 80px; filter: drop-shadow(0 0 10px var(--primary-gold)); }
+
+        /* Task Area */
+        .action-card { grid-column: span 2; }
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        .btn-excel { background-color: #217346; color: white; }
+        .btn-wa { background-color: #25d366; color: white; width: 100%; margin-top: 10px; }
+        
+        /* مشغل التليجرام */
+        .telegram-player {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #2c3e50, #000);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .play-btn { font-size: 50px; color: var(--accent-blue); }
+
+        .section { display: none; }
+        .active-section { display: block; }
+
+        /* موبايل */
+        @media (max-width: 1024px) {
+            .sidebar { width: 70px; padding: 15px 5px; }
+            .sidebar span, .logo-area { display: none; }
+            .main-container { margin-right: 70px; width: calc(100% - 70px); padding: 15px; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .action-card { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="https://i.ibb.co/VpXNfR4/photo-2026-04-09-13-33-29.jpg" alt="Logo Vision">
+            <h3 style="color:var(--primary-gold); font-size:16px; margin-top:10px;">رؤية المستقبل</h3>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="switchSection('homeDashboard')"><i class="fas fa-th-large"></i> <span>الرئيسية (Dashboard)</span></li>
+            <li class="nav-item" onclick="switchSection('cinemaSection')"><i class="fas fa-video"></i> <span>السينما التعليمية</span></li>
+            <li class="nav-item" onclick="alert('قسم محاكي ERP قريباً')"><i class="fas fa-calculator"></i> <span>محاكي ERP</span></li>
+            <li class="nav-item" onclick="alert('قسم بنك الأسئلة قريباً')"><i class="fas fa-question-circle"></i> <span>بنك الأسئلة</span></li>
+            <li class="nav-item" onclick="alert('قسم المتصدرون قريباً')"><i class="fas fa-trophy"></i> <span>المتصدرون</span></li>
+            <li class="nav-item" onclick="switchSection('libSection')"><i class="fas fa-book"></i> <span>المكتبة المركزية</span></li>
+            <li class="nav-item" onclick="alert('قسم المفكرة قريباً')"><i class="fas fa-edit"></i> <span>المفكرة</span></li>
+            <li class="nav-item" onclick="alert('قسم البودكاست قريباً')"><i class="fas fa-podcast"></i> <span>البودكاست</span></li>
+            <li class="nav-item" onclick="alert('قسم الشهادة قريباً')"><i class="fas fa-award"></i> <span>الشهادة التلقائية</span></li>
+            <li class="nav-item" style="color:#e74c3c; margin-top:30px;" onclick="location.reload()"><i class="fas fa-sign-out-alt"></i> <span>خروج</span></li>
+        </ul>
+    </div>
+
+    <div class="main-container">
+        <div id="loginPage" style="max-width:400px; margin: 100px auto;">
+            <div class="card" style="text-align:center;">
+                <img src="https://i.ibb.co/VpXNfR4/photo-2026-04-09-13-33-29.jpg" width="100" style="border-radius:10px; margin-bottom:15px;">
+                <h2 style="color:var(--primary-gold)">بوابة المحاسب المحترف</h2>
+                <input type="text" id="uName" placeholder="الاسم" style="width:100%; padding:12px; margin:10px 0; background:#222; border:1px solid #444; color:white;">
+                <input type="password" id="uCode" placeholder="الكود" style="width:100%; padding:12px; margin:10px 0; background:#222; border:1px solid #444; color:white;">
+                <button onclick="login()" class="btn btn-excel
